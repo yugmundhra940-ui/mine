@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine — a single-file voxel game in Java</title>
+<meta name="description" content="Mine is a small voxel sandbox game written entirely in one Java file. No libraries, no assets: every texture, animal and sound is generated in code.">
+<meta name="author" content="Yug Mundhra2012">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Mine</span>
+    </a>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#mobs">Mobs</a>
+      <a href="#controls">Controls</a>
+      <a href="#run">Run it</a>
+      <a href="#source">Source</a>
+    </nav>
+    <a class="btn btn-small" href="download/Mine.java" download>Download</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Java 8+ &middot; single file &middot; no dependencies &middot; no assets</p>
+      <h1>A voxel world<br>in one <span class="accent">Java</span> file.</h1>
+      <p class="lede">
+        <strong>Mine</strong> is a small sandbox game: a 256&nbsp;&times;&nbsp;256&nbsp;&times;&nbsp;40 island of hills,
+        lakes, caves and lava, ten species of animals built out of boxes, and a software renderer that
+        draws it all without a single image file. Every texture, every item icon and every animal call is
+        generated in code at startup.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="download/Mine.java" download>Download Mine.java</a>
+        <a class="btn btn-ghost" href="#source">Read the source</a>
+      </div>
+      <p class="byline">Developed by <strong>Yug Mundhra2012</strong></p>
+      <p class="fineprint">
+        This is a desktop game &mdash; it opens a Java Swing window, so it runs on your computer rather
+        than in the browser. This site hosts the file, the manual and the full source.
+      </p>
+    </div>
+    <div class="hero-grid" aria-hidden="true"></div>
+  </section>
+
+  <section class="facts">
+    <div class="wrap facts-inner">
+      <div><b>1</b><span>file, one class</span></div>
+      <div><b>0</b><span>images or sound files</span></div>
+      <div><b>10</b><span>animal species</span></div>
+      <div><b>256&times;256&times;40</b><span>blocks of world</span></div>
+      <div><b>384&times;200</b><span>raycast render, upscaled</span></div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="wrap">
+      <p class="kicker">01 &mdash; Overview</p>
+      <h2>Everything is generated</h2>
+      <p class="section-lede">
+        There is nothing to install beside the JDK and nothing to unpack. World generation, textures,
+        item sprites, mob models and sound waves are all produced by <code>Mine.java</code> when it starts.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <p class="card-num">01</p>
+          <h3>One file, no assets</h3>
+          <p>A single class holds world generation, textures, mob models, physics, the renderer and the HUD.
+             Copy the file anywhere and it still runs.</p>
+        </article>
+        <article class="card">
+          <p class="card-num">02</p>
+          <h3>An island that is built, not drawn</h3>
+          <p>Hills, sand shores, snow peaks, lakes and a sea, caves of stone and ore lit by glowrock,
+             trees, and forty bone rib-cages and arches scattered across the land.</p>
+        </article>
+        <article class="card">
+          <p class="card-num">03</p>
+          <h3>Animals with depth</h3>
+          <p>Every animal is a 3D model of boxes &mdash; body, head, muzzle, eyes, nose, fangs, ears, tail and
+             four legs with a walking swing. Cows and horses are the big ones. Five colour patterns per
+             species keep a herd from looking cloned.</p>
+        </article>
+        <article class="card">
+          <p class="card-num">04</p>
+          <h3>Behaviour, not decoration</h3>
+          <p>Wolves hunt sheep, cats hunt pigs and chickens. Tame a wolf with a bone, a cat with a fish, a
+             horse with a carrot, a polar bear with a snowball &mdash; they follow, sit, fight for you and
+             never turn on you.</p>
+        </article>
+        <article class="card">
+          <p class="card-num">05</p>
+          <h3>Sound written as maths</h3>
+          <p>Cats mew, dogs bark, polar bears roar, horses neigh, cows moo and pandas huff &mdash; raw
+             waveforms written to the sound card, with volume that falls off with distance. If the machine
+             has no audio device, the game simply stays quiet.</p>
+        </article>
+        <article class="card">
+          <p class="card-num">06</p>
+          <h3>Real survival rules</h3>
+          <p>Mining by hardness and tool tier, crafting from planks to diamond tools and four swords,
+             hunger, hearts, fall damage, drowning with an air bar, and lava that sets you on fire and
+             leaves a red flicker on the screen.</p>
+        </article>
+        <article class="card">
+          <p class="card-num">07</p>
+          <h3>Water is not a trap</h3>
+          <p>Hold Space and push against the bank and you haul yourself out of a lake, the sea or a lava
+             pool instead of bobbing at the surface forever.</p>
+        </article>
+        <article class="card">
+          <p class="card-num">08</p>
+          <h3>Polar bears you can find</h3>
+          <p>Twenty-six polar bears roam the world, and four always start within sight of the spawn
+             point &mdash; snow is their favourite ground.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="mobs" class="section section-alt">
+    <div class="wrap">
+      <p class="kicker">02 &mdash; Bestiary</p>
+      <h2>The ten species</h2>
+      <p class="section-lede">Passive animals run; the fighters hit back. Only cats, dogs, pandas and polar bears will fight for you.</p>
+
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr><th>Animal</th><th>Temperament</th><th>Drops</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pig</td><td>passive, runs</td><td>raw porkchop</td><td>rideable with a right click (slow)</td></tr>
+            <tr><td>Cow</td><td>passive, runs</td><td>raw beef, leather</td><td>the heavy one of the farm animals</td></tr>
+            <tr><td>Sheep</td><td>passive, runs</td><td>raw mutton, wool</td><td>hunted by wolves</td></tr>
+            <tr><td>Chicken</td><td>passive, runs</td><td>raw chicken</td><td>hunted by cats</td></tr>
+            <tr><td>Horse</td><td>passive, runs</td><td>horse meat, leather</td><td>tame with a <b>carrot</b>, then ride &mdash; fastest mount</td></tr>
+            <tr><td>Wolf / dog</td><td>fights back</td><td>bone</td><td>tame with a <b>bone or bone block</b>; spawns in packs</td></tr>
+            <tr><td>Cat</td><td>fights back</td><td>bone</td><td>tame with any of the <b>five fish</b>; spawns alone</td></tr>
+            <tr><td>Panda</td><td>fights back</td><td>bone</td><td>tameable, never runs</td></tr>
+            <tr><td>Polar bear</td><td>fights back</td><td>horse meat, leather</td><td>tame with a <b>snowball</b>; hardest hitter (6); prefers snow</td></tr>
+            <tr><td>Fish</td><td>swims</td><td>its own fish</td><td>cod, salmon, tuna, clownfish, pufferfish &mdash; five colours</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notes">
+        <div>
+          <h3>Riding speed</h3>
+          <ul>
+            <li>Walking &mdash; 5.2 blocks/s</li>
+            <li>Pig &mdash; 5</li>
+            <li>Polar bear &mdash; 7</li>
+            <li>Horse &mdash; 10.5</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Taming</h3>
+          <ul>
+            <li>Right-click with the right item. Wrong item shows a hint.</li>
+            <li>Non-rideable pets sit with a plain right click.</li>
+            <li>Horse, pig and polar bear sit with <kbd>Shift</kbd> + right click.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Fighting</h3>
+          <ul>
+            <li>Swords hit for 4 (wood) to 8 (diamond).</li>
+            <li>Picks and shovels do less; bare hands least.</li>
+            <li>Pets attack anything that hits you.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls" class="section">
+    <div class="wrap">
+      <p class="kicker">03 &mdash; Controls</p>
+      <h2>Keyboard and mouse</h2>
+      <div class="table-scroll">
+        <table class="data keys">
+          <tbody>
+            <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>walk</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>jump / swim up &mdash; hold it at a bank to climb out of water or lava</td></tr>
+            <tr><td><kbd>Q</kbd> <kbd>R</kbd></td><td>turn left / right without the mouse</td></tr>
+            <tr><td>Mouse</td><td>look around &mdash; click once to capture, <kbd>Esc</kbd> releases</td></tr>
+            <tr><td>Left mouse</td><td>mine the aimed block, or attack a mob</td></tr>
+            <tr><td>Right mouse</td><td>place a block, eat, tame, ride, sit</td></tr>
+            <tr><td><kbd>Shift</kbd> + right mouse</td><td>make a tamed rideable animal sit or follow</td></tr>
+            <tr><td><kbd>1</kbd> &ndash; <kbd>9</kbd></td><td>hotbar slot</td></tr>
+            <tr><td><kbd>E</kbd></td><td>inventory and crafting</td></tr>
+            <tr><td><kbd>G</kbd></td><td>drop one of the selected item</td></tr>
+            <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>field of view</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>close inventory / release the mouse</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="run" class="section section-alt">
+    <div class="wrap">
+      <p class="kicker">04 &mdash; Run it</p>
+      <h2>From download to first block</h2>
+      <p class="section-lede">You need Java 8 or newer and a desktop with a display. No build tool, no libraries.</p>
+
+      <div class="run-grid">
+        <div class="run-card">
+          <h3>In BlueJ</h3>
+          <ol>
+            <li>Save <code>Mine.java</code> into an empty folder.</li>
+            <li><strong>Project &rarr; New Project&hellip;</strong> and pick that folder.</li>
+            <li><strong>Project &rarr; Add Class from File&hellip;</strong> and choose <code>Mine.java</code>.</li>
+            <li>Click <strong>Compile</strong>, then right-click the <code>Mine</code> class and choose
+                <strong>void main(String[] args)</strong>.</li>
+          </ol>
+        </div>
+        <div class="run-card">
+          <h3>On the command line</h3>
+<pre class="code"><code>javac -d build Mine.java
+java -cp build Mine</code></pre>
+          <p class="muted">Run it from a folder with the JDK on the path. The window is 960&times;500.</p>
+          <a class="btn btn-ghost btn-small" href="download/README.md" download>Download the README</a>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h3>What is inside</h3>
+        <p>
+          A software raycaster draws a 384&times;200 image with a per-pixel depth buffer, so the shaded 3D
+          mobs and dropped items hide correctly behind terrain, then the frame is scaled up to the window.
+          The world is 256&times;256&times;40 blocks, generated with a seed, flood-filled glowrock lighting,
+          and ten animals that walk, swim, chase, fight, follow and sit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="source" class="section">
+    <div class="wrap">
+      <p class="kicker">05 &mdash; Source</p>
+      <h2>The whole game, in the open</h2>
+      <div class="source-bar">
+        <p id="source-meta" class="muted">Loading the source&hellip;</p>
+        <div class="source-actions">
+          <button id="copy-src" class="btn btn-small" type="button">Copy source</button>
+          <a class="btn btn-ghost btn-small" href="download/Mine.java" download>Download</a>
+        </div>
+      </div>
+      <div class="code-body" id="code-body">
+        <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+        <pre class="source" id="source-code"><code id="source-code-inner"></code></pre>
+      </div>
+      <p class="fineprint" id="source-error" hidden></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>Mine</strong> &mdash; one Java file, no assets, generated in code.</p>
+    <p class="muted">Built and tested headlessly; sound and rendering need a desktop session.</p>
+    <p class="footer-credit">Developer: <strong>Yug Mundhra2012</strong></p>
+    <p class="footer-credit muted-note">Not affiliated with Mojang Studios or Microsoft. An original voxel game inspired by the genre.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
